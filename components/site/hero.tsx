@@ -8,6 +8,24 @@ import { Portrait } from './portrait'
 
 const ease = [0.22, 1, 0.36, 1] as const
 
+function Letters({ text, baseDelay, reduce }: { text: string; baseDelay: number; reduce: boolean }) {
+  return (
+    <span className="inline-flex overflow-hidden pb-[0.04em]">
+      {text.split('').map((char, i) => (
+        <motion.span
+          key={`${char}-${i}`}
+          className="inline-block"
+          initial={reduce ? false : { y: '105%', rotate: 8 }}
+          animate={{ y: '0%', rotate: 0 }}
+          transition={{ duration: 0.8, delay: baseDelay + i * 0.045, ease }}
+        >
+          {char === ' ' ? '\u00A0' : char}
+        </motion.span>
+      ))}
+    </span>
+  )
+}
+
 export function Hero({
   profile,
   socialLinks,
@@ -46,18 +64,31 @@ export function Hero({
         <div className="grid grid-cols-12 gap-x-6 gap-y-10 pb-16 pt-10 md:pb-24 md:pt-14">
           <h1 className="col-span-12 flex flex-col font-semibold leading-[0.82] tracking-[-0.05em]">
             <span className="sr-only">{`${profile.name}, ${profile.title}`}</span>
-            <motion.span aria-hidden="true" {...rise(0.1)} className="block text-[22vw] md:text-[15vw] xl:text-[12.5rem]">
-              {first}
-            </motion.span>
-            <motion.span
+            <span aria-hidden="true" className="block text-[18vw] md:text-[15vw] xl:text-[12.5rem]">
+              <Letters text={first} baseDelay={0.1} reduce={!!reduce} />
+            </span>
+            <span
               aria-hidden="true"
-              {...rise(0.2)}
-              className="flex items-end gap-4 self-end text-[22vw] md:gap-8 md:text-[15vw] xl:text-[12.5rem]"
+              className="flex items-end gap-3 self-end text-[18vw] md:gap-8 md:text-[15vw] xl:text-[12.5rem]"
             >
-              <span className="mb-[0.18em] hidden h-[0.08em] w-[1.2em] bg-primary md:block" />
-              {rest.join(' ')}
-              <span className="text-primary">.</span>
-            </motion.span>
+              <motion.span
+                className="mb-[0.18em] h-[0.08em] w-[0.6em] origin-left bg-primary md:w-[1.2em]"
+                initial={reduce ? false : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: 0.8, delay: 0.55, ease }}
+              />
+              <span className="name-outline md:name-solid">
+                <Letters text={rest.join(' ')} baseDelay={0.3} reduce={!!reduce} />
+              </span>
+              <motion.span
+                className="text-primary"
+                initial={reduce ? false : { opacity: 0, scale: 0 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 14, delay: 0.85 }}
+              >
+                .
+              </motion.span>
+            </span>
           </h1>
 
           <motion.div {...rise(0.35)} className="col-span-12 flex flex-col gap-8 md:col-span-7 lg:col-span-6">

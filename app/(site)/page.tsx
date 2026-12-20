@@ -1,6 +1,7 @@
 import { getPortfolioContent } from '@/lib/content'
 import { About } from '@/components/site/about'
 import { Contact } from '@/components/site/contact'
+import { CursorEffects } from '@/components/site/cursor-effects'
 import { Education } from '@/components/site/education'
 import { Experience } from '@/components/site/experience'
 import { Hero } from '@/components/site/hero'
@@ -44,6 +45,8 @@ export default async function HomePage() {
         <Contact profile={profile} socialLinks={socialLinks} showForm={settings.showContactForm} />
       </main>
       <SiteFooter name={profile.name} />
+      <div aria-hidden="true" className="h-24 lg:hidden" />
+      <CursorEffects />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
     </>
   )
