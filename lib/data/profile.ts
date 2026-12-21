@@ -12,9 +12,9 @@ export const profile: Profile = {
     'I design and develop scalable web and mobile applications, combining modern frontend architecture, robust backend systems and AI-powered development.',
   yearsOfExperience: 7,
   location: 'India',
-  email: 'your.email@example.com',
-  photoUrl: null,
-  resumeUrl: '/resume.pdf',
+  email: 'Shubham.gupta1609@gmail.com',
+  photoUrl: '/shubham-gupta.jpg',
+  resumeUrl: 'https://drive.google.com/uc?export=download&id=1ELVHC3EaMPgSrm00c-OiVMWc4_VLPbRI',
   availableForOpportunities: true,
   availabilityNote: 'Available for senior engineering roles',
 }
@@ -64,15 +64,15 @@ export const socialLinks: SocialLink[] = [
   {
     id: 'social-linkedin',
     platform: 'LinkedIn',
-    label: 'linkedin.com/in/your-handle',
-    url: 'https://www.linkedin.com/in/your-handle',
+    label: 'linkedin.com/in/iamshubhamgupta',
+    url: 'https://www.linkedin.com/in/iamshubhamgupta/',
     visible: true,
   },
   {
     id: 'social-github',
     platform: 'GitHub',
-    label: 'github.com/your-handle',
-    url: 'https://github.com/your-handle',
+    label: 'github.com/iamshubhamgupta16',
+    url: 'https://github.com/iamshubhamgupta16',
     visible: true,
   },
 ]
